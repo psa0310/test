@@ -1,0 +1,1987 @@
+@charset "utf-8";
+
+/* =====================================================================
+   목차
+   1. 기본 / 유틸
+   2. 헤더
+   3. 섹션 공통 (배너 / 콘텐츠)
+   4. 배너
+   5. 섹션 제목 / 더 보기 버튼
+   6. SOLUTION
+   7. WORK
+   8. PORTFOLIO
+   9. 푸터
+   10. 애니메이션 (페이드업 / 접근성)
+   11. 페이지 네비게이터
+   12. 반응형 (1600 / 1200 / 낮은 화면 / 900 / 768 / 576)
+   ===================================================================== */
+
+/* ===== 1. 기본 / 유틸 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard';
+}
+
+/* 강제 페이지 스냅 방지 */
+html {
+    scroll-snap-type: none;
+    scrollbar-gutter: stable;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+/* 부드러운 스크롤 */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+    pointer-events: none;
+}
+
+/* 한글이 단어 중간에서 끊기지 않도록 (줄바꿈은 띄어쓰기 기준) */
+.banner_title,
+.banner_desc,
+.content_title,
+.content_title2,
+.card-title,
+.card-desc,
+.custom-btn .title,
+.custom-btn .desc,
+.footer_address,
+.footer_contact2 {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.white {
+    color: white;
+}
+
+.black {
+    color: black;
+}
+
+.orange {
+    color: #f16548;
+}
+
+.purple {
+    color: #2e3091;
+}
+
+.blue {
+    color: #00a0e3;
+}
+
+/* ===== 2. 헤더 (상단 고정 + 배경 겹침) ===== */
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* 내부 정렬 (max-width로 가운데 정렬) */
+.header-inner {
+    box-sizing: border-box;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    height: 100px;
+}
+
+.logo {
+    width: 160px;
+}
+
+.logo img,
+.footer img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 메뉴 + INTRANET 묶음 (모바일에서는 펼침 메뉴가 됨) */
+.gnb {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+/* 햄버거 버튼 (900px 이하에서만 표시) */
+.menu-toggle {
+    display: none;
+}
+
+.nav {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.nav>li {
+    position: relative;
+    text-align: center;
+    height: 100px;
+}
+
+.nav>li>a {
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px;
+    position: relative;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.nav>li>a:hover {
+    color: #2e3091;
+}
+
+/* 한글 메뉴명 */
+.menu-title {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    transform: scale(1);
+    transform-origin: center;
+    transition: transform 0.35s ease;
+}
+
+/* 영문 메뉴명 */
+.menu-sub {
+    display: block;
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 2px;
+    letter-spacing: 1px;
+    max-height: 20px;
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity 0.35s ease,
+        max-height 0.35s ease,
+        margin-top 0.35s ease;
+}
+
+/* PC 메뉴 마우스 오버 애니메이션 */
+@media (min-width: 901px) {
+    /* 한글 메뉴 확대 */
+    .nav>li:hover>a .menu-title {
+        transform: scale(1.2);
+    }
+
+    /* 영문 메뉴 숨김 */
+    .nav>li:hover>a .menu-sub {
+        opacity: 0;
+        max-height: 0;
+        margin-top: 0;
+    }
+}
+
+/* hover 시 하단 중앙에서 양쪽으로 늘어나는 막대 */
+.nav>li>a::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    background: #2e3091;
+    border-radius: 2px;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform 0.35s ease;
+}
+
+/* 마우스 오버 시 막대 펼쳐짐 */
+.nav>li:hover>a::before {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* 드롭다운 */
+.dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    display: none;
+    min-width: 120px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #2e3091;
+    box-shadow: 0 0 5px #2e3091;
+    padding: 5px 0;
+    animation: FadeIn 0.5s ease 1 normal both;
+}
+
+/* 마우스 이동 시 드롭다운이 닫히지 않도록 연결 영역 추가 */
+.dropdown::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 0;
+    width: 100%;
+    height: 11px;
+}
+
+/* 모바일에서는 연결 영역 제거 */
+@keyframes FadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.dropdown li {
+    list-style: none;
+}
+
+.dropdown li a {
+    display: block;
+    margin: 15px 12px;
+    padding: 5px 10px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 15px;
+    transition: all .5s;
+}
+
+.dropdown li a:hover {
+    background: #ebebf4;
+    color: #2e3091;
+}
+
+.nav>li:hover .dropdown {
+    display: block;
+}
+
+/* INTRANET */
+.intranet {
+    padding: 8px 16px;
+    margin-left: 30px;
+    border: 1px solid #333;
+    text-decoration: none;
+    color: #333;
+    border-radius: 50px;
+    font-size: 14px;
+    transition: all .5s;
+    background: white;
+}
+
+.intranet:hover {
+    background: #333;
+    color: #fff;
+}
+
+/* ===== 3. 섹션 공통 (배너 / 콘텐츠) ===== */
+.banner,
+.content,
+.content3 {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.content_wrap {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.content_wrap.pull-up {
+    margin-top: -80px;
+}
+
+.content_txt {
+    width: 1400px;
+    max-width: 100%;
+}
+
+/* ===== 4. 배너 ===== */
+.banner {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* 배경 이미지: 화면 비율이 바뀌어도 빈 공간 없이 꽉 채움(cover) + 천천히 확대/축소
+   --banner-pos 값으로 잘릴 때 보여줄 위치를 조절 (예: 70% 100% = 오른쪽 아래 기준) */
+
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url('../img/banner.gif');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: var(--banner-pos, center bottom);
+    animation: zoomEffect 10s infinite alternate;
+}
+
+@keyframes zoomEffect {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.05);
+    }
+}
+
+/* 타이틀 위치: 화면 높이 약 850px 이상에서는 기존과 같이 위로 200px,
+   그보다 낮아지면 화면 밖으로 나가지 않도록 올리는 양만 줄임 */
+
+.banner_wrap {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    margin-top: -200px;
+    margin-top: calc(-1 * clamp(0px, 50svh - 225px, 220px));
+}
+
+.banner_txt {
+    width: 1400px;
+    max-width: 100%;
+}
+
+.banner_tag {
+    margin-bottom: 20px;
+    font-size: 15px;
+    color: #2e3091;
+    font-weight: 500;
+}
+
+/* 큰 화면에서는 60px, 작아지면 화면 너비에 맞춰 줄어듦 */
+.banner_title {
+    font-size: clamp(28px, 5.5vw, 60px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.banner_desc {
+    font-size: 17px;
+    margin-top: 20px;
+    font-weight: 300;
+    line-height: 25px;
+    color: #676767;
+}
+
+/* 회사소개 바로가기 버튼 */
+.banner button {
+    cursor: pointer;
+    font-weight: 400;
+    transition: all 0.2s;
+    padding: 8px 13px;
+    border-radius: 10px;
+    background: black;
+    color: white;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    width: 220px;
+    margin-top: 40px;
+    justify-content: space-between;
+    --reveal-delay: 1s;
+}
+
+.banner button>svg {
+    width: 30px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.banner button:hover svg {
+    transform: translateX(3px);
+}
+
+.banner button:active {
+    transform: scale(0.95);
+}
+
+.banner .icon rect,
+.banner .icon path {
+    transition: all 0.3s ease;
+}
+
+.banner button:hover rect {
+    fill: white;
+    stroke: white;
+}
+
+.banner button:hover path {
+    fill: black;
+}
+
+/* 스크롤 다운 안내 */
+.scroll_down {
+    position: absolute;
+    bottom: 0;
+    padding-bottom: 15px;
+}
+
+.container_mouse span {
+    font-size: 15px;
+}
+
+.mouse_btn {
+    margin: 5px auto;
+    width: 15px;
+    height: 27px;
+    border: 2px solid black;
+    border-radius: 20px;
+    display: flex;
+}
+
+.mouse_scroll {
+    display: block;
+    width: 3px;
+    height: 7px;
+    background: black;
+    margin: auto;
+    animation: scrolling13 1s linear infinite;
+}
+
+@keyframes scrolling13 {
+    0% {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(5px);
+    }
+}
+
+/* ===== 5. 섹션 제목 / 더 보기 버튼 ===== */
+.content_tag,
+.content_tag2 {
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.content_tag2,
+.content_title2 {
+    text-align: center;
+}
+
+/* 큰 화면에서는 50px, 작아지면 화면 너비에 맞춰 줄어듦 */
+.content_title,
+.content_title2 {
+    font-size: clamp(24px, 5vw, 50px);
+    font-weight: 300;
+    line-height: 1.3;
+}
+
+.content_title .em,
+.content_title2 .em {
+    font-weight: 700;
+}
+
+/* 타이틀 줄바꿈 및 글자별 애니메이션 마스크 */
+.mask {
+    display: block;
+    overflow: hidden;
+    padding: 0.05em 0;
+}
+
+.line {
+    display: block;
+}
+
+/* 더 보기 버튼 */
+.button1 {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 400;
+    margin-top: 50px;
+}
+
+.button1__icon-wrapper {
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    position: relative;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.bg_black {
+    color: white;
+    background-color: black;
+}
+
+.bg_purple {
+    color: white;
+    background-color: #2e3091;
+}
+
+.button1__icon-svg--copy {
+    position: absolute;
+    transform: translate(-150%, 150%);
+}
+
+.button1:hover .button1__icon-svg:first-child {
+    transition: transform 0.3s ease-in-out;
+    transform: translate(150%, -150%);
+}
+
+.button1:hover .button1__icon-svg--copy {
+    transition: transform 0.3s ease-in-out 0.1s;
+    transform: translate(0);
+}
+
+/* ===== 6. SOLUTION ===== */
+.solution {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 100px;
+    height: 280px;
+    z-index: 1;
+}
+
+.solution_box {
+    box-sizing: border-box;
+    background: #f5f5f5;
+    width: 100%;
+    border-radius: 10px;
+    font-size: 30px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all .5s;
+}
+
+.solution_box img,
+.solution_box div {
+    pointer-events: none;
+}
+
+.solution_name {
+    font-size: 15px;
+    font-weight: 200;
+    color: #888888;
+    text-align: center;
+    transition: all .5s;
+}
+
+.solution_box:hover {
+    background: #f16548;
+    color: white;
+    cursor: pointer;
+    transform: translateY(-15px);
+    box-shadow: 0 0 20px rgba(241, 101, 72, 0.5);
+}
+
+.solution_box:hover .solution_name {
+    color: white;
+}
+
+/* + 아이콘 자리 (평소엔 높이 0, hover 시 펼쳐짐) */
+.plus_wrap {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    transition: all .5s;
+}
+
+.plus_icon {
+    display: block;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all .5s;
+}
+
+.solution_box:hover .plus_wrap {
+    height: 30px;
+    margin-top: 15px;
+}
+
+.solution_box:hover .plus_icon {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 워터마크 (섹션 우측 하단) */
+
+/* 워터마크 무한 반복 애니메이션 */
+.watermark {
+    --watermark-width: 900px;
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    background-image: url('../img/nurimsoft_txt.svg');
+    background-repeat: repeat-x;
+    background-size: var(--watermark-width) 100%;
+    background-position: 0 center;
+    animation: watermarkMove 25s linear infinite;
+}
+
+/* 기존 이미지 비율 및 높이 유지 */
+.watermark img {
+    display: block;
+    width: var(--watermark-width);
+    max-width: none;
+    height: auto;
+    visibility: hidden;
+    margin-left: 20px;
+}
+
+/* 오른쪽에서 왼쪽으로 무한 이동 */
+@keyframes watermarkMove {
+    from {
+        background-position: 0 center;
+    }
+
+    to {
+        background-position: calc(-1 * var(--watermark-width)) center;
+    }
+}
+
+/* ===== 7. WORK ===== */
+
+/* 이미지가 화면보다 낮아져도 아래가 하얗게 비지 않도록 배경색 지정 */
+.content.bg {
+    background-image: url('../img/main_work.jpg');
+    background-repeat: no-repeat;
+    background-color: #161b42;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 더 보기 버튼 */
+.work_ctrl {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.work_ctrl .button1 {
+    margin-top: 0;
+}
+
+/* 슬라이드 진행 표시 (페이지 번호 + 진행바 + 정지/재생) */
+.work_progress {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    gap: 14px;
+    color: white;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    margin-top: 10px;
+}
+
+.work_count b {
+    font-weight: 700;
+}
+
+.work_count span {
+    opacity: 0.6;
+}
+
+.work_bar {
+    display: block;
+    width: 120px;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+}
+
+/* width 대신 transform: scaleX 로 진행 (리페인트 최소화 -> 깜빡임 방지) */
+.work_bar_fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+}
+
+.work_toggle {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.work_toggle:hover {
+    background: #fff;
+    color: #161b42;
+}
+
+.work_toggle svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+}
+
+/* 기본: 정지 아이콘 / paused 상태: 재생 아이콘 */
+.work_toggle .icon_play,
+.work_toggle.paused .icon_pause {
+    display: none;
+}
+
+.work_toggle.paused .icon_play {
+    display: block;
+}
+
+/* 이미지 + 버튼 영역 */
+.work {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 20px;
+    height: 400px;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    height: 100%;
+    gap: 40px;
+}
+
+/* 왼쪽 이미지 영역 */
+.image-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+/* 이미지를 겹쳐 두고 opacity만 바꿔 크로스페이드 (src 교체 없음 -> 깜빡임 방지) */
+.image-container img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.image-container img.active {
+    opacity: 1;
+}
+
+/* 오른쪽 버튼 영역 */
+.button-container {
+    width: 580px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 20px;
+}
+
+.custom-btn {
+    flex: 1;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    /* 살짝 투명 */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    /* 사파리 */
+    transition: background-color 0.2s, color 0.2s;
+    border-radius: 10px;
+    color: white;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+    text-align: left;
+    gap: 40px;
+}
+
+.custom-btn.active {
+    background: #2e3091;
+    color: white;
+    font-weight: bold;
+}
+
+.custom-btn:not(.active):hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.custom-btn .icon {
+    flex-shrink: 0;
+    margin-left: 40px;
+}
+
+.text-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.custom-btn .title {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.custom-btn .desc {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+/* ===== 8. PORTFOLIO ===== */
+.content3 {
+    margin-top: 150px;
+    scroll-margin-top: 150px;
+}
+
+.portfolio {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 100px;
+}
+
+.wrapper2 {
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+}
+
+.portfolio_row {
+    display: flex;
+    gap: 60px;
+}
+
+.portfolio_row:last-child {
+    margin-bottom: 50px;
+}
+
+/* 카드 (한 줄의 2개가 항상 같은 너비) */
+.card {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.card.card--offset {
+    margin-top: 100px;
+}
+
+.card-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid #d4d4d4;
+}
+
+.card-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.card-image:hover img {
+    transform: scale(1.08);
+}
+
+.card-content {
+    padding: 30px;
+    position: relative;
+}
+
+.card-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.card-desc {
+    font-size: 16px;
+    color: #555;
+}
+
+/* 화살표 버튼 */
+.arrow-btn {
+    position: absolute;
+    right: 30px;
+    bottom: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.arrow-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: #333;
+    transition: all 0.3s ease;
+}
+
+/* 카드 hover 효과 */
+.card:hover .card-image {
+    box-shadow: 0 0 15px rgba(0, 160, 227, 0.7);
+    z-index: 1;
+    border: 1px solid #00a0e3;
+}
+
+.card:hover .arrow-btn {
+    background: #00a0e3;
+    border-color: #00a0e3;
+}
+
+.card:hover .arrow-btn svg {
+    stroke: #fff;
+    animation: RotateLeft 0.5s ease 1 normal both;
+}
+
+@keyframes RotateLeft {
+    0% {
+        transform: rotate(0);
+    }
+
+    100% {
+        transform: rotate(-360deg);
+    }
+}
+
+/* ===== 9. 푸터 ===== */
+footer {
+    border-top: 1px solid #e5e5e5;
+    padding-top: 50px;
+    background: white;
+}
+
+.footer {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer_address {
+    font-weight: 500;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.footer_contact {
+    display: flex;
+    gap: 100px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.footer_contact span {
+    color: #b3b3b3;
+    margin-right: 20px;
+}
+
+.footer_contact2 {
+    display: flex;
+    justify-content: space-between;
+    background: #2e3091;
+    color: #b6b8d8;
+    font-size: 15px;
+    padding: 25px 40px;
+    border-radius: 15px 15px 0 0;
+    font-weight: 300;
+}
+
+.footer_contact2 span {
+    font-weight: 500;
+}
+
+/* ===== 10. 애니메이션 ===== */
+
+/* ===== 11. 페이지 네비게이터 (라벨 확장형) =====
+   우측 세로 점, 현재 섹션은 알약 모양, hover 시 섹션명 표시
+   색은 JS가 --pn-c(비활성) / --pn-a(활성)로 섹션마다 바꿈 */
+
+.page_nav {
+    --pn-c: #333;
+    --pn-a: #2e3091;
+    position: fixed;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 998;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: opacity .4s;
+}
+
+.page_nav.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.page_nav a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    color: var(--pn-c);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: color .4s;
+}
+
+/* 라벨: 평소엔 숨김, hover 시 왼쪽으로 펼쳐짐 */
+.pn_label {
+    opacity: 0;
+    transform: translateX(8px);
+    transition: all .3s;
+    pointer-events: none;
+}
+
+.page_nav a:hover .pn_label,
+.page_nav a:focus-visible .pn_label {
+    opacity: 1;
+    transform: none;
+}
+
+.pn_dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+    background: currentColor;
+    opacity: .35;
+    transition: all .3s;
+}
+
+.page_nav a:hover .pn_dot {
+    opacity: .7;
+}
+
+/* 현재 섹션: 세로로 길어진 알약 모양 */
+.page_nav a.on .pn_dot {
+    height: 26px;
+    opacity: 1;
+    background: var(--pn-a);
+}
+
+/* =====================================================================
+   12. 반응형
+   - 1600px 초과(데스크톱)는 기본 디자인 그대로
+   - 큰 화면 -> 작은 화면 순서 (뒤에 있는 규칙이 앞 규칙을 덮어씀)
+   ===================================================================== */
+
+/* ---------- ~1600px : 좌우 여백 ---------- */
+@media (max-width: 1600px) {
+    .header-inner {
+        max-width: 1600px;
+        padding: 0 32px;
+    }
+
+    .banner,
+    .content,
+    .content3,
+    footer {
+        padding-left: 70px;
+        padding-right: 70px;
+    }
+}
+
+/* ---------- ~1200px : 작은 노트북 / 태블릿 가로 ---------- */
+@media (max-width: 1200px) {
+    .nav {
+        gap: 24px;
+    }
+
+    .intranet {
+        margin-left: 10px;
+    }
+
+    .solution {
+        gap: 20px;
+    }
+
+    .solution_box {
+        font-size: 26px;
+    }
+
+    .wrapper {
+        gap: 30px;
+    }
+
+    .button-container {
+        width: 440px;
+    }
+
+    .custom-btn {
+        gap: 24px;
+    }
+
+    .custom-btn .icon {
+        margin-left: 20px;
+    }
+
+    .custom-btn .title {
+        font-size: 22px;
+    }
+
+    .portfolio_row {
+        gap: 24px;
+    }
+
+    .card-title {
+        font-size: 28px;
+    }
+
+    .card-content {
+        padding: 24px;
+    }
+
+    .card-desc {
+        padding-right: 64px;
+    }
+
+    .arrow-btn {
+        right: 24px;
+        bottom: 24px;
+    }
+
+    .footer_contact {
+        gap: 50px;
+    }
+}
+
+/* ---------- 데스크톱인데 화면 높이가 낮을 때 (세로 여백 줄이기) ---------- */
+@media (min-width: 993px) and (max-height: 760px) {
+    .solution {
+        margin-top: 50px;
+    }
+
+    .work {
+        margin-top: 10px;
+    }
+
+    .button1,
+    .work_ctrl {
+        margin-top: 30px;
+    }
+}
+
+/* ---------- ~900px : 태블릿 세로 / 모바일 (햄버거 메뉴, 세로 배치) ---------- */
+@media (max-width: 900px) {
+    .banner,
+    .content,
+    .content3 {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+    /* 페이지 네비게이터 숨김 */
+    .page_nav {
+        display: none;
+    }
+
+    .header-inner {
+        height: 72px;
+        padding: 0 32px;
+        justify-content: space-between;
+    }
+
+    .logo {
+        width: 130px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logo img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* 햄버거 버튼 */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        margin-left: auto;
+        width: 44px;
+        height: 44px;
+        padding: 0 10px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        flex-shrink: 0;
+        box-sizing: border-box;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: #333;
+        border-radius: 50px;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* 햄버거 버튼 열림 애니메이션 */
+    .header.open .menu-toggle span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .header.open .menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .header.open .menu-toggle span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* 모바일 메뉴 영역 */
+    .gnb {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        margin-left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: #fff;
+        padding: 8px 24px 28px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+        max-height: calc(100vh - 72px);
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+    .header.open .gnb {
+        display: flex;
+    }
+
+    /* 모바일 메뉴 목록 */
+    .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+        width: 100%;
+    }
+
+    /* PC 메뉴 고정 높이 해제 */
+    .nav>li {
+        position: relative;
+        width: 100%;
+        height: auto;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* 한글과 영문 메뉴 가로 정렬 */
+    .nav>li>a {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: baseline;
+        gap: 10px;
+        width: 100%;
+        height: auto;
+        padding: 16px 4px;
+        box-sizing: border-box;
+    }
+
+    /* PC 메뉴 밑줄 애니메이션 제거 */
+    .nav>li>a::before {
+        display: none;
+    }
+
+    /* 한글 메뉴 */
+    .menu-title {
+        font-size: 17px;
+        transform: none;
+        transition: none;
+    }
+
+    /* 영문 메뉴 */
+    .menu-sub {
+        display: block;
+        font-size: 10px;
+        margin-top: 0;
+        max-height: none;
+        overflow: visible;
+        opacity: 1;
+        transition: none;
+    }
+
+    /* 모바일에서 PC 마우스 오버 효과 해제 */
+    .nav>li:hover>a .menu-title {
+        transform: none;
+    }
+
+    .nav>li:hover>a .menu-sub {
+        opacity: 1;
+        max-height: none;
+        margin-top: 0;
+    }
+
+    /* 드롭다운 메뉴 */
+    .dropdown {
+        display: block;
+        position: static;
+        top: auto;
+        left: auto;
+        transform: none;
+        min-width: 0;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        animation: none;
+    }
+
+    /* 드롭다운 연결 영역 제거 */
+    .dropdown::before {
+        display: none;
+    }
+
+    .dropdown li a {
+        display: block;
+        margin: 0;
+        padding: 8px 15px;
+        margin-bottom: 5px;
+        font-size: 15px;
+        color: #666;
+    }
+
+    /* INTRANET */
+    .intranet {
+        display: block;
+        margin: 20px 0 0;
+        padding: 12px 16px;
+        text-align: center;
+    }
+
+    /* 섹션 공통 */
+    .content {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .content_wrap.pull-up {
+        margin-top: 0;
+    }
+
+    .content3 {
+        margin-top: 0;
+        scroll-margin-top: 0;
+        padding-top: 80px;
+    }
+
+    .button1 {
+        margin-top: 36px;
+    }
+
+    /* SOLUTION */
+    .solution {
+        margin-top: 50px;
+        gap: 16px;
+    }
+
+    .solution_box {
+        font-size: 22px;
+        padding: 28px 10px;
+        text-align: center;
+    }
+
+    .solution_box>img {
+        width: 60px;
+        object-fit: contain;
+    }
+
+    .solution_box:hover {
+        transform: none;
+    }
+
+    /* WORK: 이미지 위, 버튼 아래 */
+    .work_ctrl {
+        margin-top: 36px;
+    }
+
+    .work {
+        height: auto;
+        margin-top: 50px;
+    }
+
+    .wrapper {
+        flex-direction: column;
+        height: auto;
+        gap: 20px;
+    }
+
+    .image-container {
+        flex: none;
+        height: 300px;
+    }
+
+    .button-container {
+        width: 100%;
+        height: auto;
+        gap: 14px;
+    }
+
+    .custom-btn {
+        flex: none;
+        padding: 18px 20px;
+        gap: 20px;
+    }
+
+    .custom-btn .icon {
+        margin-left: 0;
+    }
+
+    /* PORTFOLIO */
+    .portfolio {
+        margin-top: 50px;
+    }
+
+    .card.card--offset {
+        margin-top: 60px;
+    }
+
+    /* 푸터 */
+    .footer_contact {
+        flex-wrap: wrap;
+        gap: 10px 40px;
+    }
+
+    .footer_contact2 {
+        padding: 22px 28px;
+    }
+}
+
+/* ---------- ~768px : 태블릿 세로 ---------- */
+@media (max-width: 768px) {
+    .scroll_down,
+    .banner_desc br {
+        display: none;
+    }
+
+    /* 포트폴리오 카드 1열 */
+    .portfolio {
+        margin-top: 40px;
+    }
+
+    .portfolio_row {
+        flex-direction: column;
+        gap: 0;
+        cursor: pointer;
+    }
+
+    .card,
+    .card.card--offset {
+        flex: none;
+        margin: 0 0 28px;
+    }
+
+    .card-title {
+        font-size: 24px;
+    }
+
+    .card-content {
+        padding: 20px 0;
+    }
+
+    .card-desc {
+        font-size: 15px;
+        padding-right: 56px;
+    }
+
+    .arrow-btn {
+        right: 0;
+        bottom: 20px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .footer_contact2 {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .banner::before {
+        background-size: cover;
+        animation: none;
+        background-image: url('../img/banner_m.png');
+    }
+}
+
+/* ---------- ~576px : 모바일 ---------- */
+@media (max-width: 576px) {
+    .header-inner {
+        height: 64px;
+        padding: 0 20px;
+    }
+
+    .gnb {
+        padding: 4px 20px 24px;
+        max-height: calc(100vh - 64px);
+    }
+
+    .banner,
+    .content,
+    .content3,
+    footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* 배너 이미지는 글자(NURIMSOFT)가 보이도록 확대해서 아래쪽에 배치 */
+    .banner {
+        padding-top: 100px;
+    }
+
+    .banner_desc {
+        font-size: 14px;
+        margin-top: 16px;
+    }
+
+    .banner button {
+        width: 100%;
+        max-width: 240px;
+        margin-top: 28px;
+    }
+
+    .content_tag,
+    .content_tag2 {
+        font-size: 14px;
+    }
+
+    .content,
+    .content3 {
+        padding-top: 60px;
+    }
+
+    /* SOLUTION: 세로로 쌓고, 박스 안은 아이콘 + 글자 가로 배치 */
+    .solution {
+        flex-direction: column;
+        margin-top: 36px;
+        gap: 12px;
+    }
+
+    .solution_box {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 2px 18px;
+        align-items: center;
+        justify-items: start;
+        padding: 18px 20px;
+        font-size: 20px;
+        text-align: left;
+    }
+
+    .solution_box img:first-child {
+        grid-row: 1 / 3;
+        width: 56px;
+        height: auto;
+    }
+
+    .solution_name {
+        text-align: left;
+    }
+
+    .plus_wrap {
+        display: none;
+    }
+
+    .watermark img {
+        width: 100%;
+    }
+
+    /* WORK */
+    .work_ctrl {
+        gap: 20px;
+    }
+
+    .work_bar {
+        width: 100px;
+    }
+
+    .work {
+        margin-top: 36px;
+    }
+
+    .image-container {
+        height: 200px;
+    }
+
+    .button-container {
+        gap: 10px;
+    }
+
+    .custom-btn {
+        padding: 14px 16px;
+        gap: 14px;
+    }
+
+    .custom-btn .icon {
+        width: 38px;
+        height: auto;
+    }
+
+    .custom-btn .title {
+        font-size: 18px;
+    }
+
+    .custom-btn .desc {
+        font-size: 13px;
+    }
+
+    /* PORTFOLIO */
+    .portfolio {
+        margin-top: 32px;
+    }
+
+    .card-image {
+        border-radius: 14px;
+    }
+
+    .card-title {
+        font-size: 22px;
+    }
+
+    /* 푸터 */
+    footer {
+        padding-top: 40px;
+    }
+
+    .footer_address {
+        font-size: 14px;
+        margin-top: 20px;
+    }
+
+    .footer_contact {
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+    }
+
+    .footer_contact2 {
+        padding: 20px;
+        font-size: 13px;
+        border-radius: 12px 12px 0 0;
+    }
+}
+
+/* ===== 맨 위로 가기 버튼 ===== */
+.top_btn {
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    z-index: 999;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 1px solid #2e3091;
+    border-radius: 50%;
+    background: #2e3091;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.35s ease;
+}
+
+.top_btn span {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* 스크롤 시 버튼 표시 */
+.top_btn.is_visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* 마우스 오버 */
+.top_btn:hover {
+    background: #fff;
+    color: #2e3091;
+    transform: translateY(-5px);
+}
+
+.top_btn:focus-visible {
+    outline: 2px solid #2e3091;
+    outline-offset: 4px;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+    .top_btn {
+        right: 20px;
+        bottom: 20px;
+        width: 48px;
+        height: 48px;
+    }
+
+    .top_btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .top_btn span {
+        font-size: 10px;
+    }
+}
+
+/* 애니메이션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+    .top_btn {
+        transition: none;
+        transform: none;
+    }
+
+    .top_btn:hover {
+        transform: none;
+    }
+}
+
+/* ===== 배너 및 각 섹션 타이틀 글자별 페이드업 ===== */
+
+/* 배너 제목 기본 색상 */
+.banner_title .fill {
+    color: #000;
+}
+
+.banner_title .grad {
+    color: #2e3091;
+}
+
+/* 단어 단위 줄바꿈 유지 */
+.banner_title .title_word,
+.content_title .title_word,
+.content_title2 .title_word {
+    display: inline-block;
+    white-space: nowrap;
+    font-style: normal;
+    font-weight: inherit;
+}
+
+/* 글자별 마스크 */
+.banner_title .title_char_mask,
+.content_title .title_char_mask,
+.content_title2 .title_char_mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    font-style: normal;
+    font-weight: inherit;
+}
+
+/* 글자별 애니메이션 초기 상태 */
+.banner_title .title_char,
+.content_title .title_char,
+.content_title2 .title_char {
+    display: inline-block;
+    font-style: normal;
+    font-weight: inherit;
+    opacity: 0;
+    transform: translateY(105%);
+}
+
+/* 화면에 진입했을 때 애니메이션 실행 */
+.banner_title.char-play .title_char,
+.content_title.char-play .title_char,
+.content_title2.char-play .title_char {
+    animation: bannerCharFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--char-delay, 0s);
+}
+
+/* 배너 글자별 그라데이션 컬러 */
+.banner_title .grad .title_char {
+    color: color-mix(in srgb,
+        #2e3091,
+        #0497dc var(--char-color, 0%));
+}
+
+/* 글자별 페이드업 */
+@keyframes bannerCharFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(105%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 웹 접근성 */
+@media (prefers-reduced-motion: reduce) {
+    .banner_title .title_char,
+    .content_title .title_char,
+    .content_title2 .title_char {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ===== 공통 페이드업 (한 번 실행 후 표시 유지) ===== */
+.fade_pending {
+    opacity: 0;
+    translate: 0 var(--reveal-distance, 30px);
+}
+
+.fade_pending:focus-within {
+    opacity: 1;
+    translate: none;
+}
+
+.fade_animating {
+    animation: revealFadeUp var(--reveal-duration, .75s)
+        var(--reveal-easing, cubic-bezier(.22, .61, .36, 1))
+        var(--reveal-delay, 0s) backwards;
+}
+
+@keyframes revealFadeUp {
+    from {
+        opacity: 0;
+        translate: 0 var(--reveal-distance, 30px);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* 메인 콘텐츠별 기존 등장 시간 */
+.banner_tag,
+.banner_desc,
+.banner button,
+.content_tag,
+.content_tag2,
+.button1,
+.content .solution,
+.content .wrapper,
+.content .work_progress,
+.content3 .wrapper2 {
+    --reveal-duration: 1s;
+    --reveal-easing: cubic-bezier(.22, 1, .36, 1);
+}
+
+.content .solution,
+.content .wrapper,
+.content .work_progress,
+.content3 .wrapper2 {
+    --reveal-distance: 40px;
+    --reveal-delay: .9s;
+}
+
+.banner_desc,
+.button1 {
+    --reveal-delay: .8s;
+}
+
+/* 회사소개: sticky 제목 위치를 유지하며 같은 행의 요소만 등장 */
+.fade_company {
+    --reveal-distance: 18px;
+    --reveal-duration: .65s;
+}
+
+.fade_company.fade_pending {
+    translate: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade_pending,
+    .fade_animating {
+        animation: none !important;
+        opacity: 1;
+        translate: none;
+    }
+}
