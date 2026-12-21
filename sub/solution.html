@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style_sub.css">
+
+    <!-- 공통 스타일 및 스크립트 -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+    <script defer src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+    <script defer src="../js/scroll.js"></script>
+    <script defer src="../js/common.js"></script>
+    <script defer src="../js/fadeup.js"></script>
+    <script defer src="../js/solution.js"></script>
+    <template id="include_seo"></template>
+</head>
+
+<body>
+
+    <template id="include_header"></template>
+
+    <div class="sub_banner">
+        <div class="banner_image_clip">
+            <img src="../img/solution_bn.jpg">
+        </div>
+        <div class="sub_banner_title">
+            <h1><span>SOLUTION</span>솔루션</h1>
+            <p>
+                통계 서비스의 전반적인 품질과 활용 가치를 체계적으로 향상시킬 수 있는 전문 솔루션을 제공합니다.
+            </p>
+        </div>
+    </div>
+    <main class="sub_wrap">
+        <section class="solution_section">
+            <div class="section_title">
+                <span>솔루션</span>
+                <h2>SOLUTION</h2>
+            </div>
+            <p class="solution_intro">통계 서비스의 전반적인 품질과 활용 가치를 체계적으로 향상시킬 수 있는 전문 솔루션을 제공합니다.</p>
+            <div class="solution_tabs" role="tablist" aria-label="솔루션 유형">
+                <button type="button" role="tab" id="tab-statistics" aria-controls="panel-statistics"
+                    aria-selected="true" tabindex="-1">통계 시스템</button>
+                <button type="button" role="tab" id="tab-portal" aria-controls="panel-portal" aria-selected="false">포털
+                    시스템</button>
+                <button type="button" role="tab" id="tab-meta" aria-controls="panel-meta" aria-selected="false"
+                    tabindex="-1">통계메타 시스템</button>
+            </div>
+            <div class="solution_panel" id="panel-statistics" role="tabpanel" aria-labelledby="tab-statistics">
+                <div class="solution_heading">
+                    <h3>통계 시스템 Nurim-SDMS</h3>
+                    <p>Nurim Statistics Database Management System</p>
+                </div>
+                <p class="solution_desc">
+                    고객의 분산 되어 있는 여러 형태(File, DB, Text 등)의 자료를 하나의 통계 자료로 통합하여 관리 할 수 있는 시스템 입니다.
+                    <br>통계 처리 업무의 획기적인 처리 절차를 제공하고, 통계표 생성, 통계 수치 자료의 시계열 연장 및 통계 자료 수정 등 통계 처리 업무의 전반적인 기능을 제공하는 통계 DB
+                    관리 패키지 시스템 입니다.
+                </p>
+
+                <div class="system_grid">
+
+                    <!-- 통계 DB 입력 시스템 -->
+                    <div class="system_card">
+                        <h4>통계 DB 입력 시스템</h4>
+
+                        <div class="system_body">
+                            <ul class="system_menu">
+                                <li>통계표 관리</li>
+                                <li>통계 코드 관리</li>
+                                <li>수치 관리</li>
+                                <li>통계 목록 관리</li>
+                                <li>통계 전송 관리</li>
+                                <li>통계 품질 관리</li>
+                                <li>부가 서비스 관리</li>
+                                <li>권한 및 사용자 관리</li>
+                            </ul>
+
+                            <div class="system_process">
+                                <h5>통계 입력 관리</h5>
+                                <ol class="system_steps">
+                                    <li>기본 정보 입력</li>
+                                    <li>분류 및 항목 정보</li>
+                                    <li>표 생성 및 수치 입력</li>
+                                    <li>품질 관리</li>
+                                    <li>기관 서비스 목록 구성</li>
+                                    <li>공표 관리</li>
+                                    <li>서비스 목록 관리</li>
+                                    <li>통계표 전송</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <span class="system_arrow" aria-hidden="true">→</span>
+                    </div>
+
+                    <!-- 수집 모니터링 시스템 -->
+                    <div class="system_card">
+                        <h4>수집 모니터링 시스템</h4>
+
+                        <div class="system_body">
+                            <div class="system_process">
+                                <h5>수집관리</h5>
+                                <ol class="system_steps">
+                                    <li>품질검사</li>
+                                    <li>수집 현황 모니터링</li>
+                                    <li>오류 통계표 통보</li>
+                                    <li>서비스 목록</li>
+                                    <li>통계표 전송</li>
+                                    <li>통합 통계 DB 비교</li>
+                                </ol>
+                            </div>
+
+                            <ul class="system_menu">
+                                <li>모니터링현황</li>
+                                <li>통계 자료 관리</li>
+                                <li>통계 메타 자료 관리</li>
+                                <li>수집 목록 관리</li>
+                                <li>수집 일정 관리</li>
+                                <li>통합 통계 관리</li>
+                                <li>통합 통계 DB 전송</li>
+                                <li>담당자 관리</li>
+                            </ul>
+                        </div>
+
+                        <span class="system_arrow" aria-hidden="true">→</span>
+                    </div>
+
+                    <!-- 통합 통계 관리 시스템 -->
+                    <div class="system_card">
+                        <h4>통합 통계 관리 시스템</h4>
+
+                        <div class="system_body">
+                            <div class="system_process">
+                                <h5>통합 관리</h5>
+                                <ol class="system_steps">
+                                    <li>통계 메타 관리</li>
+                                    <li>통계 출처 관리</li>
+                                    <li>목록 관리</li>
+                                    <li>공표 관리</li>
+                                    <li>통계표 공표 및 조회</li>
+                                    <li>통계표 조회 현황</li>
+                                    <li>통계 서비스</li>
+                                </ol>
+                            </div>
+
+                            <ul class="system_menu">
+                                <li>통계표 관리</li>
+                                <li>공표 관리</li>
+                                <li>목록 관리</li>
+                                <li>출처 관리</li>
+                                <li>통계 메타 관리</li>
+                                <li>보유량 관리</li>
+                                <li>조회 현황 관리</li>
+                                <li>권한 관리</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 통계 DB 연계 구성도 -->
+                <div class="system_database">
+                    <h4>통계 메타 관리 / 통계 출처 관리 / 통계 코드 관리</h4>
+
+                    <div class="database_grid">
+
+                        <div class="database_item">
+                            <strong>분산된 통계 DB</strong>
+                            <div class="database_icon">
+                                <span>분산된 통계 DB</span>
+                            </div>
+                        </div>
+
+                        <div class="database_link">
+                            <p>Web Service<br>(XML, SOAP, WSDL, UDDI)</p>
+                            <span aria-hidden="true"></span>
+                        </div>
+
+                        <div class="database_item">
+                            <strong>수집 DB</strong>
+                            <div class="database_icon">
+                                <span>수집 DB</span>
+                            </div>
+                        </div>
+
+                        <div class="database_link">
+                            <p>공표구분에 따른<br>통계표 공개 전송</p>
+                            <span aria-hidden="true"></span>
+                        </div>
+
+                        <div class="database_item">
+                            <strong>통합 통계 DB</strong>
+                            <div class="database_icon">
+                                <span>통합 통계 DB</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="solution_panel" id="panel-portal" role="tabpanel" aria-labelledby="tab-portal" hidden>
+                <div class="solution_heading">
+                    <h3>포털 시스템 Nurim-SPS</h3>
+                    <p>Nurim Statistics Potal System</p>
+                </div>
+                <p class="solution_desc">통계정보를 이용하는 수요자에게 통계에 관련된 모든 정보에 대한 이용을 One-Stop으로 제공하기 위하여 사용자관리, 개인화, 콘텐츠관리,
+                    통합검색, 정보분석 등의 서비스를 제공합니다.<br>또한 정보제공자와 수요자 참여의 양방향 커뮤니케이션을 제공하는 통계포털 서비스 시스템입니다.</p>
+                <div class="solution_grid">
+                    <div class="solution_card">
+                        <h4>사용자 관리 서비스</h4>
+                        <ul>
+                            <li>통합 사용자 권한 관리</li>
+                            <li>인증 관리</li>
+                            <li>사용자 등록관리</li>
+                            <li>사용자 통계정보 제공 서비스</li>
+                        </ul>
+                    </div>
+                    <div class="solution_card">
+                        <h4>개인화 서비스</h4>
+                        <ul>
+                            <li>관심통계정보 수집 서비스</li>
+                            <li>화면 레이아웃 서비스</li>
+                            <li>개인폴더관리 서비스</li>
+                            <li>수집자료 자동 변경</li>
+                        </ul>
+                    </div>
+                    <div class="solution_card">
+                        <h4>통계목록 관리</h4>
+                        <ul>
+                            <li>통계서비스 목록 관리</li>
+                            <li>통계표 연계 관리</li>
+                            <li>목록 생성관리 기능</li>
+                            <li>콘텐츠별 목록 관리 기능</li>
+                        </ul>
+                    </div>
+                    <div class="solution_card">
+                        <h4>정보검색 서비스</h4>
+                        <ul>
+                            <li>통합검색 서비스</li>
+                            <li>메타검색 서비스</li>
+                            <li>부가검색 서비스</li>
+                            <li>검색결과 서비스</li>
+                        </ul>
+                    </div>
+                    <div class="solution_card">
+                        <h4>정보분석 서비스</h4>
+                        <ul>
+                            <li>OLAP 리포트 생성</li>
+                            <li>사용자 맞춤 통계정보</li>
+                            <li>다차원 분석</li>
+                            <li>시계열 분석</li>
+                        </ul>
+                    </div>
+                    <div class="solution_card">
+                        <h4>정보마당 서비스</h4>
+                        <ul>
+                            <li>게시판 관리기능</li>
+                            <li>게시판 생성 서비스</li>
+                            <li>게시판 댓글 관리기능</li>
+                            <li>사용자별 권한 기능</li>
+                        </ul>
+                    </div>
+                    <span class="solution_cycle cycle_first" aria-hidden="true">↻</span>
+                    <span class="solution_cycle cycle_second" aria-hidden="true">↻</span>
+                </div>
+            </div>
+            <div class="solution_panel" id="panel-meta" role="tabpanel" aria-labelledby="tab-meta" hidden>
+                <div class="solution_heading">
+                    <h3>통계메타 시스템 Nurim-SMDS</h3>
+                    <p>Nurim Statistics Meta Data System</p>
+                </div>
+                <p class="solution_desc">
+                    고객의 통계자료와 관련된 코드(표준코드 포함), 출처, 통계관련 용어를 관리하여 통계에 대한 정확한 개념이해증진, 일관성 있는 메타데이터를 관리 함으로써 통계 서비스의 질을 향상
+                    시킬 수 있는 표준화 된 통계메타관리시스템 입니다.
+                </p>
+
+                <div class="system_grid meta_grid">
+
+                    <!-- 통계 소스 메타 -->
+                    <div class="system_card">
+                        <h4>통계 소스 메타</h4>
+
+                        <ul class="meta_menu">
+                            <li>통계 관련 코드</li>
+                            <li>통계 조사 항목</li>
+                            <li>고객 정보 및 출처</li>
+                            <li>통계 관련 용어</li>
+                            <li>절차 정의, 연산, 자료메타</li>
+                        </ul>
+
+                        <span class="system_arrow" aria-hidden="true">→</span>
+                    </div>
+
+                    <!-- 통계 메타 시스템 -->
+                    <div class="system_card">
+                        <h4>통계 메타 시스템</h4>
+
+                        <div class="meta_body">
+
+                            <div class="system_process">
+                                <h5>메타DB입력관리<br>시스템</h5>
+
+                                <ul class="meta_steps">
+                                    <li>자료관리</li>
+                                    <li>항목 관리</li>
+                                    <li>타입 관리</li>
+                                    <li>조사분류 관리</li>
+                                    <li>용어 관리</li>
+                                    <li>메타자료조회 관리</li>
+                                </ul>
+                            </div>
+
+                            <span class="meta_arrow" aria-hidden="true">↔</span>
+
+                            <div class="system_process">
+                                <h5>메타조회 및 검색<br>시스템</h5>
+
+                                <ul class="meta_steps">
+                                    <li>메타자료검색조회</li>
+                                    <li>항목시계열조회</li>
+                                    <li>메타자료비교</li>
+                                    <li>조사표조회</li>
+                                    <li>용어 조회</li>
+                                </ul>
+                            </div>
+
+                        </div>
+
+                        <span class="system_arrow" aria-hidden="true">↔</span>
+                    </div>
+
+                    <!-- 통계메타서비스 -->
+                    <div class="system_card">
+                        <h4>통계메타서비스</h4>
+
+                        <ul class="meta_menu">
+                            <li>표준통계메타서비스</li>
+                            <li>통계표조회</li>
+                            <li>조사업무</li>
+                            <li>통계표 공표</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <div class="white_space"></div>
+    </main>
+
+    <!-- 공통 푸터 -->
+    <template id="include_footer"></template>
+
+    <!-- 맨 위로 가기 버튼 -->
+    <button type="button" class="top_btn" id="topBtn" aria-label="맨 위로 가기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12L12 5L19 12"></path>
+        </svg>
+        <span>TOP</span>
+    </button>
+
+</body>
+
+</html>

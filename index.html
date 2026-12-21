@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 메인 스타일 -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- 공통 스타일 및 스크립트 -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+    <script defer src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+    <script defer src="js/scroll.js"></script>
+    <script defer src="js/common.js"></script>
+    <script defer src="js/fadeup.js"></script>
+    <script defer src="js/index.js"></script>
+    <template id="include_seo"></template>
+</head>
+
+<body>
+    <!-- 페이지 네비게이터 (우측 세로 점, 라벨 확장형) -->
+    <nav class="page_nav" aria-label="페이지 이동">
+        <a href="#" aria-label="HOME"><span class="pn_label">HOME</span><i class="pn_dot"></i></a>
+        <a href="#" aria-label="SOLUTION"><span class="pn_label">SOLUTION</span><i class="pn_dot"></i></a>
+        <a href="#" aria-label="WORK"><span class="pn_label">WORK</span><i class="pn_dot"></i></a>
+        <a href="#" aria-label="PORTFOLIO"><span class="pn_label">PORTFOLIO</span><i class="pn_dot"></i></a>
+    </nav>
+
+    <!-- 헤더 -->
+    <template id="include_header"></template>
+
+    <!-- 1. 배너 -->
+    <section class="banner">
+        <div class="banner_wrap">
+            <div class="banner_txt">
+                <div class="banner_tag">Global Top Leader</div>
+                <div class="banner_title">
+                    <span class="mask"><span class="line"><span class="fill">정보시스템 전 과정</span></span></span>
+                    <span class="mask"><span class="line"><span class="grad">전문 IT 종합서비스</span>
+                            <span class="fill">제공</span></span></span>
+                </div>
+                <div class="banner_desc">
+                    누림소프트는 품질 우선 경영, 고객 가치 창출 및 제공을 기업의 핵심 이념으로<br>
+                    정보 시스템에 대한 전문 서비스를 제공하는 IT종합서비스 전문기업입니다.
+                </div>
+                <button type="button" onclick="location.href='/sub/company.html'">
+                    <span>NURIMSOFT 회사 소개</span>
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34"
+                        width="34" aria-hidden="true">
+                        <rect x="1.5" y="1.5" width="71" height="71" rx="15" stroke="white" stroke-width="3"></rect>
+                        <path fill="white"
+                            d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="scroll_down">
+            <div class="container_mouse">
+                <span class="mouse_btn"><span class="mouse_scroll"></span></span>
+                <span>Scroll Down</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SOLUTION -->
+    <section class="content">
+        <div class="content_wrap pull-up">
+            <div class="content_txt">
+                <div class="content_tag orange">SOLUTION</div>
+                <div class="content_title">
+                    <span class="mask"><span class="line">누림소프트는 통계업무 전반에 걸친</span></span>
+                    <span class="mask"><span class="line"><span class="em">IT종합서비스를 제공합니다.</span></span></span>
+                </div>
+                <a href="/sub/solution.html" class="button1 black">
+                    SOLUTION 더 보기
+                    <span class="button1__icon-wrapper bg_black">
+                        <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            class="button1__icon-svg" width="10" aria-hidden="true">
+                            <path
+                                d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                fill="currentColor"></path>
+                        </svg>
+                        <svg viewBox="0 0 14 15" fill="none" width="10" xmlns="http://www.w3.org/2000/svg"
+                            class="button1__icon-svg button1__icon-svg--copy" aria-hidden="true">
+                            <path
+                                d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                fill="currentColor"></path>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+
+            <!-- data-icon / data-icon-hover: 마우스 오버 시 아이콘 교체 (하단 스크립트) -->
+            <div class="solution">
+                <div class="solution_box" data-icon="img/icon_sdms.png" data-icon-hover="img/icon_sdms_w.png" onclick="location.href='/sub/solution.html#tab-statistics'">
+                    <img src="img/icon_sdms.png" alt="통계 시스템 아이콘">
+                    <div>통계 시스템</div>
+                    <div class="solution_name">
+                        Nurim-SDMS
+                        <span class="plus_wrap">
+                            <span class="plus_icon">
+                                <img src="img/icon_plus.png" width="30" alt="더보기 아이콘">
+                            </span>
+                        </span>
+                    </div>
+                </div>
+                <div class="solution_box" data-icon="img/icon_sps.png" data-icon-hover="img/icon_sps_w.png" onclick="location.href='/sub/solution.html#tab-portal'">
+                    <img src="img/icon_sps.png" alt="포털 시스템 아이콘">
+                    <div>포털 시스템</div>
+                    <div class="solution_name">
+                        Nurim-SPS
+                        <span class="plus_wrap">
+                            <span class="plus_icon">
+                                <img src="img/icon_plus.png" width="30" alt="더보기 아이콘">
+                            </span>
+                        </span>
+                    </div>
+                </div>
+                <div class="solution_box" data-icon="img/icon_smds.png" data-icon-hover="img/icon_smds_w.png" onclick="location.href='/sub/solution.html#tab-meta'">
+                    <img src="img/icon_smds.png" alt="통계메타 시스템 아이콘">
+                    <div>통계메타 시스템</div>
+                    <div class="solution_name">
+                        Nurim-SMDS
+                        <span class="plus_wrap">
+                            <span class="plus_icon">
+                                <img src="img/icon_plus.png" width="30" alt="더보기 아이콘">
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="watermark">
+            <img src="/img/nurimsoft_txt.svg" alt="누림소프트 배경">
+        </div>
+    </section>
+
+    <!-- 3. WORK -->
+    <section class="content bg">
+        <div class="content_wrap">
+            <div class="content_txt">
+                <div class="content_tag purple">WORK</div>
+                <div class="content_title white">
+                    <span class="mask"><span class="line">고객의 경쟁력 향상 및</span></span>
+                    <span class="mask"><span class="line"><span class="em">고객 가치 극대화</span></span></span>
+                </div>
+
+                <!-- WORK 더 보기 -->
+                <div class="work_ctrl">
+                    <a href="/sub/work.html" class="button1 white">
+                        WORK 더 보기
+                        <span class="button1__icon-wrapper bg_purple">
+                            <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                class="button1__icon-svg" width="10" aria-hidden="true">
+                                <path
+                                    d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                    fill="currentColor"></path>
+                            </svg>
+                            <svg viewBox="0 0 14 15" fill="none" width="10" xmlns="http://www.w3.org/2000/svg"
+                                class="button1__icon-svg button1__icon-svg--copy" aria-hidden="true">
+                                <path
+                                    d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                    fill="currentColor"></path>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- 슬라이드 진행 표시 (페이지 번호 / 진행바 / 정지·재생) -->
+                <div class="work_progress">
+                    <span class="work_count"><b id="workCurrent">01</b> <span>/ 03</span></span>
+                    <span class="work_bar"><span class="work_bar_fill" id="workBarFill"></span></span>
+                    <button type="button" class="work_toggle" id="workToggle" aria-label="일시정지">
+                        <svg class="icon_pause" viewBox="0 0 12 12" aria-hidden="true">
+                            <rect x="2" y="1" width="3" height="10" rx="0.5"></rect>
+                            <rect x="7" y="1" width="3" height="10" rx="0.5"></rect>
+                        </svg>
+                        <svg class="icon_play" viewBox="0 0 12 12" aria-hidden="true">
+                            <path d="M3 1.5v9a.5.5 0 0 0 .77.42l7-4.5a.5.5 0 0 0 0-.84l-7-4.5A.5.5 0 0 0 3 1.5z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="work">
+                <div class="wrapper">
+                    <!-- 이미지를 겹쳐 두고 opacity로 전환 (src를 바꾸지 않아 깜빡임 없음) -->
+                    <div class="image-container">
+                        <img class="slide active" src="img/main_work2.jpg" alt="컨설팅 이미지">
+                        <img class="slide" src="img/main_work3.jpg" alt="시스템 이미지">
+                        <img class="slide" src="img/main_work4.jpg" alt="아웃소싱 이미지">
+                    </div>
+
+                    <div class="button-container">
+                        <button type="button" data-index="0" class="active custom-btn">
+                            <img src="img/main_work_icon1.png" alt="컨설팅 아이콘" class="icon">
+                            <span class="text-wrap">
+                                <span class="title">Consulting</span>
+                                <span class="desc">투자효율의 제공 및 경제력 강화</span>
+                            </span>
+                        </button>
+                        <button type="button" data-index="1" class="custom-btn">
+                            <img src="img/main_work_icon2.png" alt="시스템 아이콘" class="icon">
+                            <span class="text-wrap">
+                                <span class="title">System Integration</span>
+                                <span class="desc">컴퓨터 환경 구현</span>
+                            </span>
+                        </button>
+                        <button type="button" data-index="2" class="custom-btn">
+                            <img src="img/main_work_icon3.png" alt="아웃소싱 아이콘" class="icon">
+                            <span class="text-wrap">
+                                <span class="title">IT Outsourcing</span>
+                                <span class="desc">신기술의 상시 활용 체계 구축</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PORTFOLIO -->
+    <section class="content3">
+        <div class="content_wrap">
+            <div class="content_txt">
+                <div class="content_tag2 blue">PORTFOLIO</div>
+                <div class="content_title2">
+                    <span class="mask"><span class="line">2007년 설립 이래 이어온</span></span>
+                    <span class="mask"><span class="line"><span class="em">누림소프트의 꾸준한 도전과 성과입니다.</span></span></span>
+                </div>
+            </div>
+
+            <div class="portfolio">
+                <div class="wrapper2">
+                    <div class="portfolio_row">
+                        <div class="card">
+                            <div class="card-image"><img src="img/main_fortfolio.jpg" alt="KOSIS 화면"></div>
+                            <div class="card-content">
+                                <div class="card-title">KOSIS</div>
+                                <div class="card-desc">국가 주요 통계를 한곳에서 검색하고 활용할 수 있는 대국민 서비스</div>
+                                <div class="arrow-btn" onclick="location.href='/sub/portfolio.html'">
+                                    <svg fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M9 6L15 12L9 18" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card--offset">
+                            <div class="card-image"><img src="img/main_fortfolio2.jpg" alt="나라통계 2.0 화면"></div>
+                            <div class="card-content">
+                                <div class="card-title">나라통계 2.0</div>
+                                <div class="card-desc">통계청과 통계작성기관의 국가통계 생산·관리를 지원하는 범용 통계시스템</div>
+                                <div class="arrow-btn" onclick="location.href='/sub/portfolio.html'">
+                                    <svg fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M9 6L15 12L9 18" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio_row">
+                        <div class="card">
+                            <div class="card-image"><img src="img/main_fortfolio3.jpg" alt="지표누리 화면"></div>
+                            <div class="card-content">
+                                <div class="card-title">지표누리</div>
+                                <div class="card-desc">e-나라지표, 지속가능발전목표(SDG)등 6종의 지표체계를 통합하여 제공</div>
+                                <div class="arrow-btn" onclick="location.href='/sub/portfolio.html'">
+                                    <svg fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M9 6L15 12L9 18" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card--offset">
+                            <div class="card-image"><img src="img/main_fortfolio4.jpg" alt="고용노동통계 화면"></div>
+                            <div class="card-content">
+                                <div class="card-title">고용노동통계</div>
+                                <div class="card-desc">고용노동부 통계조사 일정·공표 현황을 관리하고 대국민에게 제공하는 정보시스템</div>
+                                <div class="arrow-btn" onclick="location.href='/sub/portfolio.html'">
+                                    <svg fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M9 6L15 12L9 18" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 공통 푸터 -->
+    <template id="include_footer"></template>
+
+    <!-- 맨 위로 가기 버튼 -->
+    <button type="button" class="top_btn" id="topBtn" aria-label="맨 위로 가기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12L12 5L19 12"></path>
+        </svg>
+        <span>TOP</span>
+    </button>
+</body>
+
+</html>
