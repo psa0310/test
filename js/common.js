@@ -37,9 +37,7 @@
             const title = titles[page] || '(주)누림소프트';
             const url = 'https://www.nurimsoft.co.kr/' + (titles[page] ? 'sub/' + page : '');
             template.content.querySelector('title').textContent = title;
-            template.content.querySelector('meta[property="og:title"]').setAttribute('content', title);
             template.content.querySelector('link[rel="canonical"]').setAttribute('href', url);
-            template.content.querySelector('meta[property="og:url"]').setAttribute('content', url);
         }
         target.replaceWith(template.content);
     }
