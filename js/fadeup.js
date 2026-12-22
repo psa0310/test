@@ -221,6 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (company) {
         const wrap = company.closest('.sub_wrap');
         const selector = [
+            '.sub_nav', // ★ 회사소개 탭 페이드업 추가
             '.section_title > span', '.section_title > h2',
             '.about_text:not(#panel-about .about_text)', '#panel-about p',
             '.overview_grid > div', '.ci_logo', '.ci_detail > h3',
