@@ -127,7 +127,7 @@ body:has(> .sub_banner)>footer {
     display: flex;
     align-items: center;
     gap: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 5px;
     margin-left: 7px;
     font-size: 13px;
     font-weight: 700;
@@ -150,7 +150,7 @@ body:has(> .sub_banner)>footer {
 
 /* 배너 설명 문구 */
 .sub_banner_title p {
-    margin: 10px 0 0;
+    margin: 20px 0 0;
     color: rgba(255, 255, 255, 0.8);
     font-size: clamp(15px, 1.2vw, 18px);
     font-weight: 300;
