@@ -1310,12 +1310,12 @@ footer {
         transition: transform 0.3s, opacity 0.3s;
     }
 
-    /* 모바일 메뉴가 열린 동안 헤더와 닫기 버튼 색상 변경 */
-    .header.open {
+    /* 모바일 메뉴가 완전히 닫힐 때까지 헤더와 버튼 색상 유지 */
+    .header.menu-bg {
         background-color: #fff;
     }
 
-    .header.open .menu-toggle span {
+    .header.menu-bg .menu-toggle span {
         background-color: #333;
     }
 
