@@ -292,7 +292,7 @@ body:has(> .sub_banner)>footer {
     display: flex;
     gap: 34px;
     align-items: center;
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .download_area svg {
@@ -2512,6 +2512,7 @@ body {
     .download_area a {
         gap: 12px;
         padding: 8px 14px;
+        font-size: 13px;
     }
 
     .ci_detail {
