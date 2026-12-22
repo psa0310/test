@@ -1534,7 +1534,6 @@ body {
 /* 사업실적 테이블 */
 .portfolio_table {
     width: 100%;
-    min-width: 650px;
     border-collapse: collapse;
     border-spacing: 0;
     table-layout: fixed;
@@ -1567,6 +1566,11 @@ body {
 }
 
 /* 번호 */
+.portfolio_table tr > :first-child {
+    padding-inline: 6px;
+    white-space: nowrap;
+}
+
 .portfolio_table tbody td:first-child {
     font-size: 14px;
     color: #333;
@@ -2145,6 +2149,20 @@ body {
         margin-bottom: 35px;
     }
 
+    /* 기존 열 너비를 해제하고 번호와 프로젝트명만 표시 */
+    .portfolio_table colgroup,
+    .portfolio_table tr > :nth-child(n+3) {
+        display: none;
+    }
+
+    .portfolio_table thead {
+        position: static;
+    }
+
+    .portfolio_table tr > :first-child {
+        width: 56px;
+    }
+
     .portfolio_table th,
     .portfolio_table td {
         padding: 22px 12px;
@@ -2377,14 +2395,6 @@ body {
     .portfolio_intro {
         margin-bottom: 25px;
         font-size: 14px;
-    }
-
-    .portfolio_table_wrap {
-        overflow-x: auto;
-    }
-
-    .portfolio_table thead {
-        position: static;
     }
 
     .portfolio_table th,
@@ -2745,20 +2755,6 @@ body {
     .work_diagram {
         margin: 28px 0 0;
         padding: 24px;
-    }
-
-    .portfolio_table_wrap {
-        max-width: 100%;
-        overflow-x: auto;
-    }
-
-    .portfolio_table thead {
-        position: static;
-    }
-
-    .portfolio_table td,
-    .portfolio_table th {
-        overflow-wrap: anywhere;
     }
 
     .process_item img {

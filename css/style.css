@@ -190,6 +190,7 @@ html.lenis.lenis-smooth {
 
 /* PC 메뉴 마우스 오버 애니메이션 */
 @media (min-width: 901px) {
+
     /* 한글 메뉴 확대 */
     .nav>li:hover>a .menu-title {
         transform: scale(1.2);
@@ -655,7 +656,7 @@ html.lenis.lenis-smooth {
 
 /* 워터마크 무한 반복 애니메이션 */
 .watermark {
-    --watermark-width: 900px;
+    --watermark-width: 1000px;
     position: absolute;
     bottom: -10px;
     left: 0;
@@ -687,6 +688,13 @@ html.lenis.lenis-smooth {
 
     to {
         background-position: calc(-1 * var(--watermark-width)) center;
+    }
+}
+
+/* 모바일 */
+@media (max-width: 576px) {
+    .watermark {
+        --watermark-width: 900px;
     }
 }
 
@@ -1144,6 +1152,10 @@ footer {
         padding: 0 32px;
     }
 
+    .watermark {
+        --watermark-width: 900px;
+    }
+
     .banner,
     .content,
     .content3,
@@ -1215,6 +1227,10 @@ footer {
     .footer_contact {
         gap: 50px;
     }
+
+    .watermark {
+        --watermark-width: 700px;
+    }
 }
 
 /* ---------- 데스크톱인데 화면 높이가 낮을 때 (세로 여백 줄이기) ---------- */
@@ -1235,6 +1251,7 @@ footer {
 
 /* ---------- ~900px : 태블릿 세로 / 모바일 (햄버거 메뉴, 세로 배치) ---------- */
 @media (max-width: 900px) {
+
     .banner,
     .content,
     .content3 {
@@ -1535,6 +1552,7 @@ footer {
 
 /* ---------- ~768px : 태블릿 세로 ---------- */
 @media (max-width: 768px) {
+
     .scroll_down,
     .banner_desc br {
         display: none;
@@ -1586,6 +1604,10 @@ footer {
         background-size: cover;
         animation: none;
         background-image: url('../img/banner_m.png');
+    }
+
+    .watermark {
+        --watermark-width: 500px;
     }
 }
 
@@ -1665,10 +1687,6 @@ footer {
 
     .plus_wrap {
         display: none;
-    }
-
-    .watermark img {
-        width: 100%;
     }
 
     /* WORK */
@@ -1882,8 +1900,8 @@ footer {
 /* 배너 글자별 그라데이션 컬러 */
 .banner_title .grad .title_char {
     color: color-mix(in srgb,
-        #2e3091,
-        #0497dc var(--char-color, 0%));
+            #2e3091,
+            #0497dc var(--char-color, 0%));
 }
 
 /* 글자별 페이드업 */
@@ -1901,6 +1919,7 @@ footer {
 
 /* 웹 접근성 */
 @media (prefers-reduced-motion: reduce) {
+
     .banner_title .title_char,
     .content_title .title_char,
     .content_title2 .title_char {
@@ -1922,9 +1941,7 @@ footer {
 }
 
 .fade_animating {
-    animation: revealFadeUp var(--reveal-duration, .75s)
-        var(--reveal-easing, cubic-bezier(.22, .61, .36, 1))
-        var(--reveal-delay, 0s) backwards;
+    animation: revealFadeUp var(--reveal-duration, .75s) var(--reveal-easing, cubic-bezier(.22, .61, .36, 1)) var(--reveal-delay, 0s) backwards;
 }
 
 @keyframes revealFadeUp {
@@ -1978,6 +1995,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .fade_pending,
     .fade_animating {
         animation: none !important;
