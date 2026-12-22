@@ -1600,22 +1600,10 @@ footer {
         gap: 8px;
     }
 
-    .banner {
-        padding-top: 100px;
-        padding-bottom: calc(47vw + 20px);
-    }
-
-    .banner_wrap {
-        margin-top: 0;
-    }
-
     .banner::before {
-        background-color: #e5e4eb;
-        background-image: linear-gradient(#e5e4eb, transparent 12%),
-            url('../img/banner_m.png');
-        background-size: 100% 160vw, 120% auto;
-        background-position: center bottom;
+        background-size: cover;
         animation: none;
+        background-image: url('../img/banner_m.png');
     }
 
     .watermark {
