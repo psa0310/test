@@ -49,10 +49,17 @@
         const btn = header.querySelector('.menu-toggle');
         if (!btn) return;
 
+        const logo = header.querySelector('.logo img');
+        const closedLogo = logo?.src;
+        const openLogo = new URL('img/logo_nurimsoft.svg', root).href;
+
         function setOpen(open) {
             header.classList.toggle('open', open);
             btn.setAttribute('aria-expanded', open);
             btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+            if (logo && closedLogo !== openLogo) {
+                logo.src = open ? openLogo : closedLogo;
+            }
         }
 
         btn.addEventListener('click', () => {
@@ -63,8 +70,8 @@
             a.addEventListener('click', () => setOpen(false));
         });
 
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 992) setOpen(false);
+        window.matchMedia('(max-width: 900px)').addEventListener('change', event => {
+            if (!event.matches && header.classList.contains('open')) setOpen(false);
         });
     }
 
