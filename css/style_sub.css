@@ -145,7 +145,7 @@ body:has(> .sub_banner)>footer {
     flex-shrink: 0;
     border-radius: 50%;
     background: #2e3091;
-    box-shadow: 0 0 0 5px rgba(52, 65, 152, 0.4);
+    box-shadow: 0 0 0 4px rgba(52, 65, 152, 0.3);
 }
 
 /* 배너 설명 문구 */
