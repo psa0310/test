@@ -49,14 +49,23 @@
         const btn = header.querySelector('.menu-toggle');
         if (!btn) return;
 
+        const menu = header.querySelector('.gnb');
         const logo = header.querySelector('.logo img');
         const closedLogo = logo?.src;
         const openLogo = new URL('img/logo_nurimsoft.svg', root).href;
 
-        function setOpen(open) {
+        async function setOpen(open) {
             header.classList.toggle('open', open);
             btn.setAttribute('aria-expanded', open);
             btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+
+            // 메뉴가 완전히 닫힌 뒤 복원하고, 도중에 다시 열면 현재 상태를 유지합니다.
+            if (!open && menu) {
+                await Promise.allSettled(menu.getAnimations().map(animation => animation.finished));
+                if (header.classList.contains('open')) return;
+            }
+
+            header.classList.toggle('menu-bg', open);
             if (logo && closedLogo !== openLogo) {
                 logo.src = open ? openLogo : closedLogo;
             }
